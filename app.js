@@ -1,10 +1,14 @@
 const catalog = {
   legit: [
+    { name: "Tuffclient", file: "Tuffclient.html", recommended: true },
+    { name: "EaglerCraftX1.8", file: "EaglerCraftX1.8.html" },
     { name: "Astra Client", file: "AstraClient2.html" },
-    { name: "EaglerCraftX1.8", file: "EaglerCraftX1.8.html", recommended: true },
     { name: "Eagler-Reborn", file: "Eagler-Reborn.html" },
     { name: "Eaglerforge", file: "Eaglerforge.html" },
+    { name: "Flame Client", file: "Flame Client.html" },
+    { name: "PixelClient", file: "PixelClient.html", recommended: true },
     { name: "Resent 4.0 Patch 4 Signed", file: "Resent-4.0-Patch-4-Signed.html" },
+    { name: "ShadowNet", file: "ShadowNet.html" },
     { name: "shadowclient 3.0 beta", file: "shadowclient3.0beta.html" },
     { name: "Starlike Client 0.3.0 Offline", file: "Starlike_Client_0.3.0_Offline.html" },
   ],
@@ -16,12 +20,14 @@ const catalog = {
     { name: "EntropyX", file: "EntropyX.html" },
     { name: "QuantumClient", file: "QuantumClient.html", recommended: true },
     { name: "Justin 1.2.4", file: "Justin 1.2.4.html" },
+    { name: "Moonlight", file: "Moonlight.html" },
     { name: "NitClient 2.0", file: "NitClient 2.0.html" },
     { name: "nit client", file: "nit_client.html" },
     { name: "pi-client", file: "pi-client.html" },
     { name: "PremiumDragon v2", file: "PremiumDragonv2.html" },
     { name: "UwU client b2 offline", file: "UwU-client-b2-offline.html" },
     { name: "UwUClient v1 Full", file: "UwUClient v1 Full.html" },
+    { name: "WurstX", file: "WurstX.html" },
   ],
 };
 
@@ -30,6 +36,8 @@ const clientSelect = document.getElementById("clientSelect");
 const cards = document.getElementById("clientCards");
 const playBtn = document.getElementById("playBtn");
 const statusText = document.getElementById("statusText");
+const serverIpBtn = document.getElementById("serverIpBtn");
+const serverIpText = document.getElementById("serverIpText");
 
 let activeCategory = "legit";
 
@@ -47,12 +55,28 @@ function sortClients(clients) {
 
 let selectedClientFile = sortClients(catalog[activeCategory])[0]?.file ?? "";
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function normalizeCategory(category) {
+  return category === "non-legit" ? "non-legit" : "legit";
+}
+
 function getActiveClients() {
   return sortClients(catalog[activeCategory] ?? []);
 }
 
 function clientPath(category, fileName) {
-  const folder = category === "legit" ? "clients-legit" : "clients-non-legit";
+  const normalizedCategory = normalizeCategory(category);
+  const activeFiles = new Set(getActiveClients().map((client) => client.file));
+  if (!activeFiles.has(fileName)) return "";
+  const folder = normalizedCategory === "legit" ? "clients-legit" : "clients-non-legit";
   return `./${folder}/${encodeURIComponent(fileName)}`;
 }
 
@@ -65,12 +89,18 @@ function updateCategoryButtons() {
 
 function renderSelect() {
   const activeClients = getActiveClients();
+  if (activeClients.length === 0) {
+    clientSelect.innerHTML = "";
+    playBtn.disabled = true;
+    return;
+  }
   clientSelect.innerHTML = activeClients
     .map((client) => {
       const label = client.recommended ? `${client.name} [Recommended]` : client.name;
       return `<option value="${client.file}">${label}</option>`;
     })
     .join("");
+  playBtn.disabled = false;
   clientSelect.value = selectedClientFile;
 }
 
@@ -81,9 +111,10 @@ function renderCards() {
       const activeClass = client.file === selectedClientFile ? "card active" : "card";
       const badge = client.recommended ? `<span class="recommended-badge">RECOMMENDED</span>` : "";
       return `
-        <article class="${activeClass}" data-client-file="${client.file}">
-          <h3>${client.name} ${badge}</h3>
-          <p>${client.file}</p>
+        <article class="${activeClass}" data-client-file="${escapeHtml(client.file)}">
+          ${badge}
+          <h3>${escapeHtml(client.name)}</h3>
+          <p>Unknown</p>
         </article>
       `;
     })
@@ -95,8 +126,11 @@ function findCurrentClient() {
 }
 
 function setSelectedClient(fileName) {
-  selectedClientFile = fileName;
-  clientSelect.value = fileName;
+  const activeClients = getActiveClients();
+  const fallback = activeClients[0]?.file ?? "";
+  const isValid = activeClients.some((client) => client.file === fileName);
+  selectedClientFile = isValid ? fileName : fallback;
+  clientSelect.value = selectedClientFile;
   renderCards();
   const client = findCurrentClient();
   if (client) {
@@ -105,7 +139,7 @@ function setSelectedClient(fileName) {
 }
 
 function switchCategory(category) {
-  activeCategory = category;
+  activeCategory = normalizeCategory(category);
   selectedClientFile = getActiveClients()[0]?.file ?? "";
   updateCategoryButtons();
   renderSelect();
@@ -160,6 +194,10 @@ function launchClient() {
   if (!client) return;
 
   const url = clientPath(activeCategory, client.file);
+  if (!url) {
+    statusText.textContent = "Invalid client path. Re-select a client and try again.";
+    return;
+  }
   const opened = window.open("", "_blank");
   if (!opened) {
     statusText.textContent = "Browser blocked the new window. Allow pop-ups and try again.";
@@ -180,24 +218,57 @@ function launchClient() {
   statusText.textContent = `Loading: ${client.name}`;
 }
 
-categorySwitch.addEventListener("click", (event) => {
-  const button = event.target.closest(".cat-btn");
-  if (!button) return;
-  switchCategory(button.dataset.category);
-});
+async function copyServerIp() {
+  const ip = "4c4a.eagler.host";
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(ip);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = ip;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+    }
 
-clientSelect.addEventListener("change", (event) => {
-  setSelectedClient(event.target.value);
-});
+    statusText.textContent = `Server IP copied: ${ip}`;
+    const originalText = serverIpText.textContent;
+    serverIpText.textContent = "Copied!";
+    setTimeout(() => {
+      serverIpText.textContent = originalText;
+    }, 2000);
+  } catch {
+    statusText.textContent = "Could not copy automatically. IP: 4c4a.eagler.host";
+  }
+}
 
-cards.addEventListener("click", (event) => {
-  const card = event.target.closest("[data-client-file]");
-  if (!card) return;
-  setSelectedClient(card.getAttribute("data-client-file"));
-});
+if (!categorySwitch || !clientSelect || !cards || !playBtn || !statusText || !serverIpBtn || !serverIpText) {
+  console.error("App initialization skipped: required DOM nodes are missing.");
+} else {
+  categorySwitch.addEventListener("click", (event) => {
+    const button = event.target.closest(".cat-btn");
+    if (!button) return;
+    switchCategory(button.dataset.category);
+  });
 
-playBtn.addEventListener("click", launchClient);
+  clientSelect.addEventListener("change", (event) => {
+    setSelectedClient(event.target.value);
+  });
 
-updateCategoryButtons();
-renderSelect();
-renderCards();
+  cards.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-client-file]");
+    if (!card) return;
+    setSelectedClient(card.getAttribute("data-client-file"));
+  });
+
+  playBtn.addEventListener("click", launchClient);
+  serverIpBtn.addEventListener("click", copyServerIp);
+
+  updateCategoryButtons();
+  renderSelect();
+  renderCards();
+}

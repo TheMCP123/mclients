@@ -23,8 +23,14 @@
     </header>
 
     <section class="hero">
-      <h1>Launch Eaglercraft clients</h1>
-      <p>Choose a category, choose a client, and click <strong>Play</strong>.</p>
+      <div class="hero-copy">
+        <h1>Launch Eaglercraft clients</h1>
+        <p>Choose a category, choose a client, and click <strong>Play</strong>.</p>
+      </div>
+      <button class="server-ip-promo" id="serverIpBtn" type="button" aria-label="Copy server IP">
+        <span class="server-ip-label">IP:</span>
+        <span id="serverIpText">4c4a.eagler.host</span>
+      </button>
     </section>
 
     <section class="controls glass">
@@ -41,7 +47,10 @@
       <div class="cards" id="clientCards"></div>
     </section>
   </main>
-  <footer class="credit">Made by witarma, MCP</footer>
+  <footer class="credit">
+    <div>Made by witarma, MCP</div>
+    <div class="legal-disclaimer">NOT AN OFFICIAL MINECRAFT WEBSITE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

@@ -1,11 +1,11 @@
 :root {
-  --bg: #081622;
-  --panel: rgba(13, 28, 43, 0.65);
-  --panel-border: rgba(167, 202, 255, 0.18);
-  --text: #eaf2ff;
-  --muted: #99afcb;
-  --accent: #4fd6a7;
-  --accent-2: #44a8ff;
+  --bg: #0f170f;
+  --panel: rgba(18, 33, 20, 0.72);
+  --panel-border: rgba(120, 198, 118, 0.24);
+  --text: #edf9ed;
+  --muted: #9bc39b;
+  --accent: #79c56e;
+  --accent-2: #4ea45f;
   --danger: #ff6f7f;
 }
 
@@ -22,12 +22,22 @@ body {
 
 body {
   font-family: "Manrope", sans-serif;
-  background: radial-gradient(circle at 15% 20%, #123652 0%, transparent 40%),
-    radial-gradient(circle at 85% 10%, #18386b 0%, transparent 36%),
-    linear-gradient(135deg, #050d16 0%, #07192a 44%, #081f2f 100%);
+  background: radial-gradient(circle at 15% 20%, rgba(58, 126, 69, 0.34) 0%, transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(41, 110, 57, 0.3) 0%, transparent 36%),
+    linear-gradient(135deg, #0d140f 0%, #112017 44%, #102014 100%);
   color: var(--text);
   position: relative;
   overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("./custassets/DirtBG.png") center/cover no-repeat;
+  opacity: 0.2;
 }
 
 .bg-shape {
@@ -35,14 +45,14 @@ body {
   pointer-events: none;
   z-index: 0;
   filter: blur(50px);
-  opacity: 0.4;
+  opacity: 0.24;
 }
 
 .bg-shape-a {
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: #2ec1ff;
+  background: #72be69;
   top: -70px;
   right: -70px;
 }
@@ -51,7 +61,7 @@ body {
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: #17d8a5;
+  background: #4fa35f;
   bottom: -110px;
   left: -70px;
 }
@@ -84,12 +94,23 @@ body {
   height: 12px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 16px rgba(68, 168, 255, 0.75);
+  box-shadow: 0 0 16px rgba(92, 176, 103, 0.65);
 }
 
 .status {
   color: var(--muted);
   font-size: 14px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero h1 {
@@ -101,6 +122,29 @@ body {
 .hero p {
   margin: 8px 0 0;
   color: var(--muted);
+}
+
+.server-ip-promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 198, 118, 0.9);
+  background: rgba(17, 45, 24, 0.92);
+  color: #e6fae6;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 10px 24px rgba(92, 176, 103, 0.24);
+}
+
+.server-ip-promo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(92, 176, 103, 0.34);
+}
+
+.server-ip-label {
+  color: #9beb98;
 }
 
 .glass {
@@ -133,14 +177,14 @@ body {
   font-weight: 700;
   font-size: 13px;
   color: var(--text);
-  background: rgba(12, 24, 37, 0.85);
-  border: 1px solid rgba(142, 179, 228, 0.2);
+  background: rgba(34, 42, 27, 0.9);
+  border: 1px solid rgba(120, 198, 118, 0.3);
   box-shadow: none;
 }
 
 .cat-btn.active {
   color: #00211a;
-  background: linear-gradient(135deg, var(--accent), #66ffd1);
+  background: linear-gradient(135deg, var(--accent), #b8d96f);
   border-color: rgba(79, 214, 167, 0.7);
 }
 
@@ -160,15 +204,15 @@ button {
 select {
   width: 100%;
   padding: 12px 14px;
-  background: rgba(12, 24, 37, 0.85);
+  background: rgba(34, 42, 27, 0.9);
   color: var(--text);
-  border: 1px solid rgba(142, 179, 228, 0.2);
+  border: 1px solid rgba(120, 198, 118, 0.3);
 }
 
 button {
   font-weight: 800;
   color: #00211a;
-  background: linear-gradient(135deg, var(--accent), #66ffd1);
+  background: linear-gradient(135deg, var(--accent), #b8d96f);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   box-shadow: 0 8px 22px rgba(79, 214, 167, 0.25);
@@ -190,17 +234,19 @@ button:active {
 }
 
 .card {
+  position: relative;
+  overflow: visible;
   padding: 12px;
-  border: 1px solid rgba(160, 197, 243, 0.17);
+  border: 1px solid rgba(120, 198, 118, 0.26);
   border-radius: 14px;
-  background: rgba(9, 22, 35, 0.75);
+  background: rgba(29, 36, 22, 0.8);
   cursor: pointer;
   transition: border-color 0.14s ease, transform 0.14s ease;
 }
 
 .card:hover {
   transform: translateY(-1px);
-  border-color: rgba(103, 171, 255, 0.6);
+  border-color: rgba(130, 208, 130, 0.85);
 }
 
 .card.active {
@@ -211,10 +257,6 @@ button:active {
 .card h3 {
   margin: 0;
   font-size: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .card p {
@@ -224,17 +266,21 @@ button:active {
 }
 
 .recommended-badge {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.7px;
-  color: #001d16;
-  background: linear-gradient(135deg, #66ffd1, #4fd6a7);
-  border: 1px solid rgba(79, 214, 167, 0.95);
-  box-shadow: 0 6px 16px rgba(79, 214, 167, 0.3);
+  color: #0b260f;
+  background: linear-gradient(135deg, #95eb8e, #5ebb70);
+  border: 1px solid rgba(96, 188, 110, 0.95);
+  box-shadow: 0 10px 22px rgba(96, 188, 110, 0.4);
 }
 
 .credit {
@@ -242,9 +288,18 @@ button:active {
   z-index: 1;
   text-align: center;
   margin: 8px 0 18px;
-  color: #b6c8de;
+  color: #b8dcb8;
   font-size: 14px;
   font-weight: 700;
+}
+
+.legal-disclaimer {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #8fb58f;
+  text-transform: uppercase;
 }
 
 @media (max-width: 760px) {
@@ -256,6 +311,15 @@ button:active {
 
   .control-row {
     grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .server-ip-promo {
+    margin-top: 2px;
   }
 
   button {
