@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MClients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span>MClients</span>
+      </div>
+      <span class="status" id="statusText">Select a client to launch</span>
+    </header>
+
+    <section class="hero">
+      <h1>Launch Eaglercraft clients</h1>
+      <p>Choose a category, choose a client, and click <strong>Play</strong>.</p>
+    </section>
+
+    <section class="controls glass">
+      <div class="category-switch" id="categorySwitch">
+        <button type="button" class="cat-btn active" data-category="legit">Legit</button>
+        <button type="button" class="cat-btn" data-category="non-legit">Non-Legit</button>
+      </div>
+
+      <label for="clientSelect">Client</label>
+      <div class="control-row">
+        <select id="clientSelect" aria-label="Client selection"></select>
+        <button id="playBtn" type="button">Play</button>
+      </div>
+      <div class="cards" id="clientCards"></div>
+    </section>
+  </main>
+  <footer class="credit">Made by witarma, MCP</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
