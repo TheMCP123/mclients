@@ -12,3 +12,6 @@ with new clients added regularly. You do not need to install anything. Enjoy!
 ↳ Yes, the website is safe to use.<br>
 3. Do you need to log in or register to start playing?<br>
 ↳ No, just open the website, choose a client, and click "Play"!
+## 🤔 How to start? 
+The website link is right below!<br>
+-> https://themcp123.github.io/mclients/
